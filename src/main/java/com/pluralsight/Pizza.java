@@ -59,13 +59,53 @@ public class Pizza implements OrderItem {
         return sauces;
     }
 
-    // required by the OrderItem interface
+    // calculates the total price of the pizza
     @Override
     public double getPrice() {
-        return 0.0;
+        double total = 0.0;
+
+        // sets the starting price based on pizza size
+        if (size.equalsIgnoreCase("Personal")) {
+            total = 8.50;
+        } else if (size.equalsIgnoreCase("Medium")) {
+            total = 12.00;
+        } else if (size.equalsIgnoreCase("Large")) {
+            total = 16.50;
+        }
+
+        // adds the cost of premium toppings
+        for (Topping topping : toppings) {
+            int quantity = topping.getQuantity();
+
+            if (quantity > 0) {
+
+                if (topping.getCategory().equalsIgnoreCase("meat")) {
+
+                    if (size.equalsIgnoreCase("Personal")) {
+                        total += 1.00 + (quantity - 1) * 0.50;
+                    } else if (size.equalsIgnoreCase("Medium")) {
+                        total += 2.00 + (quantity - 1) * 1.00;
+                    } else if (size.equalsIgnoreCase("Large")) {
+                        total += 3.00 + (quantity - 1) * 1.50;
+                    }
+
+                } else if (topping.getCategory().equalsIgnoreCase("cheese")) {
+
+                    if (size.equalsIgnoreCase("Personal")) {
+                        total += 0.75 + (quantity - 1) * 0.30;
+                    } else if (size.equalsIgnoreCase("Medium")) {
+                        total += 1.50 + (quantity - 1) * 0.60;
+                    } else if (size.equalsIgnoreCase("Large")) {
+                        total += 2.25 + (quantity - 1) * 0.90;
+                    }
+                }
+            }
+        }
+
+        return total;
     }
 
-    // required by the OrderItem interface
+    // provides a description of the pizza
     @Override
     public String getDescription() {
         return "";

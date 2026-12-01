@@ -1,9 +1,4 @@
 package com.pluralsight;
 
-public interface OrderItem {
-
-    double getPrice();
-
-    String getDescription();
-
+public class ReceiptManager {
 }
