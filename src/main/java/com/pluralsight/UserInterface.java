@@ -64,19 +64,19 @@ public class UserInterface {
 
             switch (choice) {
                 case "1":
-                    System.out.println("\nLet's create your perfect pizza!");
+                    addPizza();
                     break;
                 case "2":
-                    System.out.println("\nLet's find you something refreshing!");
+                    addDrink();
                     break;
                 case "3":
-                    System.out.println("\nYou can never go wrong with garlic knots!");
+                    addGarlicKnots();
                     break;
                 case "4":
-                    System.out.println("\nLet's take a look at what you've ordered!");
+                    System.out.println("\nOrder review is coming next!");
                     break;
                 case "5":
-                    System.out.println("\nLet's get your order ready!");
+                    System.out.println("\nCheckout is coming next!");
                     break;
                 case "6":
                     System.out.println("\nYour order has been cancelled.");
@@ -86,6 +86,330 @@ public class UserInterface {
                 default:
                     System.out.println("\nOops! That wasn't an option. Try again!");
             }
+        }
+    }
+
+    //allows the customer to customize a pizza
+    private void addPizza() {
+        System.out.println("\n================================");
+        System.out.println("       BUILD YOUR PIZZA");
+        System.out.println("================================");
+
+        System.out.println("Choose your pizza size:");
+        System.out.println("1. Personal - $8.50");
+        System.out.println("2. Medium - $12.00");
+        System.out.println("3. Large - $16.50");
+        System.out.print("Enter your choice: ");
+
+        String sizeChoice = scanner.nextLine();
+        String size;
+
+        if (sizeChoice.equals("1")) {
+            size = "Personal";
+        } else if (sizeChoice.equals("2")) {
+            size = "Medium";
+        } else if (sizeChoice.equals("3")) {
+            size = "Large";
+        } else {
+            System.out.println("That size isn't available. Let's try again.");
+            return;
+        }
+
+        System.out.println("\nChoose your crust:");
+        System.out.println("1. Thin");
+        System.out.println("2. Regular");
+        System.out.println("3. Thick");
+        System.out.println("4. Cauliflower");
+        System.out.print("Enter your choice: ");
+
+        String crustChoice = scanner.nextLine();
+        String crust;
+
+        if (crustChoice.equals("1")) {
+            crust = "Thin";
+        } else if (crustChoice.equals("2")) {
+            crust = "Regular";
+        } else if (crustChoice.equals("3")) {
+            crust = "Thick";
+        } else if (crustChoice.equals("4")) {
+            crust = "Cauliflower";
+        } else {
+            System.out.println("That crust isn't available. Let's try again.");
+            return;
+        }
+
+        System.out.print("\nWould you like stuffed crust? (yes/no): ");
+        String stuffedChoice = scanner.nextLine();
+        boolean stuffedCrust = stuffedChoice.equalsIgnoreCase("yes");
+
+        Pizza pizza = new Pizza(size, crust, stuffedCrust);
+
+        addPremiumToppings(pizza, size);
+        addRegularToppings(pizza);
+        addSauces(pizza);
+
+        order.addItem(pizza);
+
+        System.out.println("\nYour pizza has been added to your order!");
+        System.out.printf("Pizza price: $%.2f%n", pizza.getPrice());
+    }
+
+    //allows the customer to add multiple meat and cheese toppings
+    private void addPremiumToppings(Pizza pizza, String size) {
+        boolean addingMeat = true;
+
+        while (addingMeat) {
+            System.out.println("\nChoose a meat topping:");
+            System.out.println("1. Pepperoni");
+            System.out.println("2. Sausage");
+            System.out.println("3. Ham");
+            System.out.println("4. Bacon");
+            System.out.println("5. Chicken");
+            System.out.println("6. Meatball");
+            System.out.println("0. Done adding meat");
+            System.out.print("Enter your choice: ");
+
+            String choice = scanner.nextLine();
+            String meat = "";
+
+            switch (choice) {
+                case "1": meat = "Pepperoni"; break;
+                case "2": meat = "Sausage"; break;
+                case "3": meat = "Ham"; break;
+                case "4": meat = "Bacon"; break;
+                case "5": meat = "Chicken"; break;
+                case "6": meat = "Meatball"; break;
+                case "0": addingMeat = false; break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+
+            if (!meat.isEmpty()) {
+                System.out.print("How many portions of " + meat + "? ");
+                String quantityInput = scanner.nextLine();
+
+                try {
+                    int quantity = Integer.parseInt(quantityInput);
+
+                    if (quantity > 0) {
+                        pizza.addTopping(new Topping(meat, "meat", quantity));
+                        System.out.println(meat + " added!");
+                    } else {
+                        System.out.println("Please enter a quantity greater than zero.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid number.");
+                }
+            }
+        }
+
+        boolean addingCheese = true;
+
+        while (addingCheese) {
+            System.out.println("\nChoose a cheese topping:");
+            System.out.println("1. Mozzarella");
+            System.out.println("2. Parmesan");
+            System.out.println("3. Ricotta");
+            System.out.println("4. Goat Cheese");
+            System.out.println("5. Feta");
+            System.out.println("0. Done adding cheese");
+            System.out.print("Enter your choice: ");
+
+            String choice = scanner.nextLine();
+            String cheese = "";
+
+            switch (choice) {
+                case "1": cheese = "Mozzarella"; break;
+                case "2": cheese = "Parmesan"; break;
+                case "3": cheese = "Ricotta"; break;
+                case "4": cheese = "Goat Cheese"; break;
+                case "5": cheese = "Feta"; break;
+                case "0": addingCheese = false; break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+
+            if (!cheese.isEmpty()) {
+                System.out.print("How many portions of " + cheese + "? ");
+                String quantityInput = scanner.nextLine();
+
+                try {
+                    int quantity = Integer.parseInt(quantityInput);
+
+                    if (quantity > 0) {
+                        pizza.addTopping(new Topping(cheese, "cheese", quantity));
+                        System.out.println(cheese + " added!");
+                    } else {
+                        System.out.println("Please enter a quantity greater than zero.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid number.");
+                }
+            }
+        }
+    }
+
+    //allows the customer to add included toppings
+    private void addRegularToppings(Pizza pizza) {
+        boolean addingToppings = true;
+
+        while (addingToppings) {
+            System.out.println("\nChoose an additional topping:");
+            System.out.println("1. Onions");
+            System.out.println("2. Mushrooms");
+            System.out.println("3. Bell Peppers");
+            System.out.println("4. Olives");
+            System.out.println("5. Tomatoes");
+            System.out.println("6. Spinach");
+            System.out.println("7. Basil");
+            System.out.println("8. Pineapple");
+            System.out.println("9. Anchovies");
+            System.out.println("0. Done adding toppings");
+            System.out.print("Enter your choice: ");
+
+            String choice = scanner.nextLine();
+            String topping = "";
+
+            switch (choice) {
+                case "1": topping = "Onions"; break;
+                case "2": topping = "Mushrooms"; break;
+                case "3": topping = "Bell Peppers"; break;
+                case "4": topping = "Olives"; break;
+                case "5": topping = "Tomatoes"; break;
+                case "6": topping = "Spinach"; break;
+                case "7": topping = "Basil"; break;
+                case "8": topping = "Pineapple"; break;
+                case "9": topping = "Anchovies"; break;
+                case "0": addingToppings = false; break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+
+            if (!topping.isEmpty()) {
+                pizza.addTopping(new Topping(topping, "regular", 1));
+                System.out.println(topping + " added!");
+            }
+        }
+    }
+
+    //allows the customer to choose pizza sauces
+    private void addSauces(Pizza pizza) {
+        boolean addingSauces = true;
+
+        while (addingSauces) {
+            System.out.println("\nChoose a sauce:");
+            System.out.println("1. Marinara");
+            System.out.println("2. Alfredo");
+            System.out.println("3. Pesto");
+            System.out.println("4. BBQ");
+            System.out.println("5. Buffalo");
+            System.out.println("6. Olive Oil");
+            System.out.println("0. Done adding sauces");
+            System.out.print("Enter your choice: ");
+
+            String choice = scanner.nextLine();
+            String sauce = "";
+
+            switch (choice) {
+                case "1": sauce = "Marinara"; break;
+                case "2": sauce = "Alfredo"; break;
+                case "3": sauce = "Pesto"; break;
+                case "4": sauce = "BBQ"; break;
+                case "5": sauce = "Buffalo"; break;
+                case "6": sauce = "Olive Oil"; break;
+                case "0": addingSauces = false; break;
+                default:
+                    System.out.println("Invalid selection. Try again.");
+            }
+
+            if (!sauce.isEmpty()) {
+                pizza.addSauce(sauce);
+                System.out.println(sauce + " added!");
+            }
+        }
+    }
+
+    //allows the customer to order a drink
+    private void addDrink() {
+        System.out.println("\n================================");
+        System.out.println("          GRAB A DRINK");
+        System.out.println("================================");
+        System.out.println("Choose your drink size:");
+        System.out.println("1. Small - $2.00");
+        System.out.println("2. Medium - $2.50");
+        System.out.println("3. Large - $3.00");
+        System.out.print("Enter your choice: ");
+
+        String sizeChoice = scanner.nextLine();
+        String size;
+
+        if (sizeChoice.equals("1")) {
+            size = "Small";
+        } else if (sizeChoice.equals("2")) {
+            size = "Medium";
+        } else if (sizeChoice.equals("3")) {
+            size = "Large";
+        } else {
+            System.out.println("That drink size isn't available.");
+            return;
+        }
+
+        System.out.println("\nChoose your drink flavor:");
+        System.out.println("1. Coca-Cola");
+        System.out.println("2. Sprite");
+        System.out.println("3. Fanta");
+        System.out.println("4. Dr Pepper");
+        System.out.println("5. Lemonade");
+        System.out.println("6. Water");
+        System.out.print("Enter your choice: ");
+
+        String flavorChoice = scanner.nextLine();
+        String flavor;
+
+        switch (flavorChoice) {
+            case "1": flavor = "Coca-Cola"; break;
+            case "2": flavor = "Sprite"; break;
+            case "3": flavor = "Fanta"; break;
+            case "4": flavor = "Dr Pepper"; break;
+            case "5": flavor = "Lemonade"; break;
+            case "6": flavor = "Water"; break;
+            default:
+                System.out.println("That drink flavor isn't available.");
+                return;
+        }
+
+        Drink drink = new Drink(size, flavor);
+        order.addItem(drink);
+
+        System.out.println("\nYour drink has been added!");
+        System.out.println(drink.getDescription());
+        System.out.printf("Drink price: $%.2f%n", drink.getPrice());
+    }
+
+    //allows the customer to order garlic knots
+    private void addGarlicKnots() {
+        System.out.println("\n================================");
+        System.out.println("         GARLIC KNOTS");
+        System.out.println("================================");
+        System.out.println("Each garlic knot costs $1.50.");
+        System.out.print("How many garlic knots would you like? ");
+
+        String quantityInput = scanner.nextLine();
+
+        try {
+            int quantity = Integer.parseInt(quantityInput);
+
+            if (quantity > 0) {
+                GarlicKnots knots = new GarlicKnots(quantity);
+                order.addItem(knots);
+
+                System.out.println("\nYour garlic knots have been added!");
+                System.out.printf("Garlic knots price: $%.2f%n", knots.getPrice());
+            } else {
+                System.out.println("Please enter a quantity greater than zero.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
         }
     }
 }

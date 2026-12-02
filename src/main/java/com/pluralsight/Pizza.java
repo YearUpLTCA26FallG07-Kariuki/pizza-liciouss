@@ -13,7 +13,7 @@ public class Pizza implements OrderItem {
     private ArrayList<Topping> toppings;
     private ArrayList<String> sauces;
 
-    //this creates a pizza with basic choices
+    //creates a pizza with its basic choices
     public Pizza(String size, String crust, boolean stuffedCrust) {
         this.size = size;
         this.crust = crust;
@@ -29,7 +29,7 @@ public class Pizza implements OrderItem {
         toppings.add(topping);
     }
 
-    //adds sauce to pizza
+    //adds a sauce to the pizza
     public void addSauce(String sauce) {
         sauces.add(sauce);
     }
@@ -73,7 +73,7 @@ public class Pizza implements OrderItem {
             total = 16.50;
         }
 
-        //this adds the cost of premium toppings
+        //adds the cost of premium toppings
         for (Topping topping : toppings) {
             int quantity = topping.getQuantity();
 
@@ -108,6 +108,36 @@ public class Pizza implements OrderItem {
     //provides a description of the pizza
     @Override
     public String getDescription() {
-        return "";
+        String description = size + " Pizza - " + crust + " Crust";
+
+        if (stuffedCrust) {
+            description += ", Stuffed Crust";
+        }
+
+        description += "\nToppings: ";
+
+        if (toppings.isEmpty()) {
+            description += "None";
+        } else {
+            for (Topping topping : toppings) {
+                description += topping.getName() + " (" + topping.getQuantity() + "), ";
+            }
+
+            description = description.substring(0, description.length() - 2);
+        }
+
+        description += "\nSauces: ";
+
+        if (sauces.isEmpty()) {
+            description += "None";
+        } else {
+            for (String sauce : sauces) {
+                description += sauce + ", ";
+            }
+
+            description = description.substring(0, description.length() - 2);
+        }
+
+        return description;
     }
 }
