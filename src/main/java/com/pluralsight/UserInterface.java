@@ -26,7 +26,7 @@ public class UserInterface {
             System.out.println("   Fresh Choices. Delicious Bites.");
             System.out.println("================================");
             System.out.println("1. Let's Get Ordering!");
-            System.out.println("2. Exit");
+            System.out.println("0. Exit");
             System.out.print("\nWhat can we get started for you? ");
 
             String choice = scanner.nextLine();
@@ -34,7 +34,7 @@ public class UserInterface {
             if (choice.equals("1")) {
                 order = new Order();
                 displayOrderMenu();
-            } else if (choice.equals("2")) {
+            } else if (choice.equals("0")) {
                 System.out.println("\nThank you for stopping by PIZZA-LICIOUSS!");
                 System.out.println("We hope to see you again soon!");
                 running = false;
@@ -73,10 +73,12 @@ public class UserInterface {
                     addGarlicKnots();
                     break;
                 case "4":
-                    System.out.println("\nOrder review is coming next!");
+                    displayOrder();
                     break;
                 case "5":
-                    System.out.println("\nCheckout is coming next!");
+                    if (checkout()) {
+                        ordering = false;
+                    }
                     break;
                 case "6":
                     System.out.println("\nYour order has been cancelled.");
@@ -86,6 +88,61 @@ public class UserInterface {
                 default:
                     System.out.println("\nOops! That wasn't an option. Try again!");
             }
+        }
+    }
+
+    //displays the items in the current order
+    private void displayOrder() {
+        System.out.println("\n================================");
+        System.out.println("          ORDER REVIEW");
+        System.out.println("================================");
+
+        if (order.getItems().isEmpty()) {
+            System.out.println("Your order is currently empty.");
+            return;
+        }
+
+        //displays each item in the order
+        for (OrderItem item : order.getItems()) {
+            System.out.println(item.getDescription());
+            System.out.printf("Price: $%.2f%n", item.getPrice());
+            System.out.println("--------------------------------");
+        }
+
+        System.out.printf("ORDER TOTAL: $%.2f%n", order.getTotal());
+        System.out.println("================================");
+    }
+
+    //allows the customer to confirm and complete checkout
+    private boolean checkout() {
+        System.out.println("\n================================");
+        System.out.println("             CHECKOUT");
+        System.out.println("================================");
+
+        //checks if the order contains a pizza or another item
+        if (!order.isValid()) {
+            System.out.println("Your order is empty!");
+            System.out.println("Please add a pizza, drink, or garlic knots before checkout.");
+            return false;
+        }
+
+        displayOrder();
+
+        System.out.print("\nWould you like to confirm your order? (yes/no): ");
+        String choice = scanner.nextLine();
+
+        if (choice.equalsIgnoreCase("yes")) {
+            //saves the completed order as a receipt
+            ReceiptManager receiptManager = new ReceiptManager();
+            receiptManager.saveReceipt(order);
+
+            System.out.println("\nYour order is complete!");
+            System.out.println("Thank you for choosing PIZZA-LICIOUSS!");
+            return true;
+
+        } else {
+            System.out.println("\nCheckout cancelled. You can continue editing your order.");
+            return false;
         }
     }
 

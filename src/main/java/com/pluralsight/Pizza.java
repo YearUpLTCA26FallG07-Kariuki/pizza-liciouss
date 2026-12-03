@@ -49,14 +49,14 @@ public class Pizza implements OrderItem {
         return stuffedCrust;
     }
 
-    //returns the selected toppings
+    //returns a copy of the selected toppings
     public ArrayList<Topping> getToppings() {
-        return toppings;
+        return new ArrayList<>(toppings);
     }
 
-    //returns the selected sauces
+    //returns a copy of the selected sauces
     public ArrayList<String> getSauces() {
-        return sauces;
+        return new ArrayList<>(sauces);
     }
 
     //calculates the total price of the pizza

@@ -1,0 +1,23 @@
+================================
+          PIZZA-LICIOUSS
+     Fresh Choices. Delicious Bites.
+================================
+
+             YOUR RECEIPT
+--------------------------------
+Medium Pizza - Thick Crust, Stuffed Crust
+Toppings: Pepperoni (5), Ricotta (1), Feta (1), Onions (1), Pineapple (1)
+Sauces: BBQ
+Price: $21.00
+--------------------------------
+2 Garlic Knots
+Price: $3.00
+--------------------------------
+Large Dr Pepper
+Price: $3.00
+--------------------------------
+TOTAL: $27.00
+================================
+       Thank you for visiting!
+          PIZZA-LICIOUSS
+================================
