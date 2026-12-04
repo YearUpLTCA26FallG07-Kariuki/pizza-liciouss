@@ -55,9 +55,8 @@ public class UserInterface {
             System.out.println("1. Build Your Pizza");
             System.out.println("2. Grab a Drink");
             System.out.println("3. Add Garlic Knots");
-            System.out.println("4. Review My Order");
-            System.out.println("5. Ready to Checkout?");
-            System.out.println("6. Cancel My Order");
+            System.out.println("4. Ready to Checkout?");
+            System.out.println("0. Cancel My Order");
             System.out.print("\nWhat's next? ");
 
             String choice = scanner.nextLine();
@@ -73,16 +72,14 @@ public class UserInterface {
                     addGarlicKnots();
                     break;
                 case "4":
-                    displayOrder();
-                    break;
-                case "5":
                     if (checkout()) {
                         ordering = false;
                     }
                     break;
-                case "6":
+                case "0":
                     System.out.println("\nYour order has been cancelled.");
                     System.out.println("No worries! Come back when you're hungry!");
+                    order = null;
                     ordering = false;
                     break;
                 default:
@@ -138,11 +135,14 @@ public class UserInterface {
 
             System.out.println("\nYour order is complete!");
             System.out.println("Thank you for choosing PIZZA-LICIOUSS!");
+            order = null;
             return true;
 
         } else {
-            System.out.println("\nCheckout cancelled. You can continue editing your order.");
-            return false;
+            System.out.println("\nYour order has been cancelled.");
+            System.out.println("No receipt was created.");
+            order = null;
+            return true;
         }
     }
 
