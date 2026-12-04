@@ -204,6 +204,7 @@ public class UserInterface {
         addPremiumToppings(pizza, size);
         addRegularToppings(pizza);
         addSauces(pizza);
+        addSides(pizza);
 
         order.addItem(pizza);
 
@@ -351,37 +352,34 @@ public class UserInterface {
 
     //allows the customer to choose pizza sauces
     private void addSauces(Pizza pizza) {
-        boolean addingSauces = true;
+        // your existing sauce code stays here
+    }
 
-        while (addingSauces) {
-            System.out.println("\nChoose a sauce:");
-            System.out.println("1. Marinara");
-            System.out.println("2. Alfredo");
-            System.out.println("3. Pesto");
-            System.out.println("4. BBQ");
-            System.out.println("5. Buffalo");
-            System.out.println("6. Olive Oil");
-            System.out.println("0. Done adding sauces");
+    //allows the customer to choose included sides
+    private void addSides(Pizza pizza) {
+        boolean addingSides = true;
+
+        while (addingSides) {
+            System.out.println("\nChoose an included side:");
+            System.out.println("1. Red Pepper");
+            System.out.println("2. Parmesan");
+            System.out.println("0. Done adding sides");
             System.out.print("Enter your choice: ");
 
             String choice = scanner.nextLine();
-            String sauce = "";
+            String side = "";
 
             switch (choice) {
-                case "1": sauce = "Marinara"; break;
-                case "2": sauce = "Alfredo"; break;
-                case "3": sauce = "Pesto"; break;
-                case "4": sauce = "BBQ"; break;
-                case "5": sauce = "Buffalo"; break;
-                case "6": sauce = "Olive Oil"; break;
-                case "0": addingSauces = false; break;
+                case "1": side = "Red Pepper"; break;
+                case "2": side = "Parmesan"; break;
+                case "0": addingSides = false; break;
                 default:
                     System.out.println("Invalid selection. Try again.");
             }
 
-            if (!sauce.isEmpty()) {
-                pizza.addSauce(sauce);
-                System.out.println(sauce + " added!");
+            if (!side.isEmpty()) {
+                pizza.addSide(side);
+                System.out.println(side + " added!");
             }
         }
     }

@@ -9,9 +9,10 @@ public class Pizza implements OrderItem {
     private String crust;
     private boolean stuffedCrust;
 
-    //stores the toppings and sauces selected by the customer
+    //stores the toppings, sauces, and sides selected by the customer
     private ArrayList<Topping> toppings;
     private ArrayList<String> sauces;
+    private ArrayList<String> sides;
 
     //creates a pizza with its basic choices
     public Pizza(String size, String crust, boolean stuffedCrust) {
@@ -22,6 +23,7 @@ public class Pizza implements OrderItem {
         //creates empty lists to hold the customer's choices
         this.toppings = new ArrayList<>();
         this.sauces = new ArrayList<>();
+        this.sides = new ArrayList<>();
     }
 
     //adds a topping to the pizza
@@ -32,6 +34,11 @@ public class Pizza implements OrderItem {
     //adds a sauce to the pizza
     public void addSauce(String sauce) {
         sauces.add(sauce);
+    }
+
+    //adds a side to the pizza
+    public void addSide(String side) {
+        sides.add(side);
     }
 
     //returns the pizza size
@@ -57,6 +64,11 @@ public class Pizza implements OrderItem {
     //returns a copy of the selected sauces
     public ArrayList<String> getSauces() {
         return new ArrayList<>(sauces);
+    }
+
+    //returns a copy of the selected sides
+    public ArrayList<String> getSides() {
+        return new ArrayList<>(sides);
     }
 
     //calculates the total price of the pizza
@@ -133,6 +145,18 @@ public class Pizza implements OrderItem {
         } else {
             for (String sauce : sauces) {
                 description += sauce + ", ";
+            }
+
+            description = description.substring(0, description.length() - 2);
+        }
+
+        description += "\nSides: ";
+
+        if (sides.isEmpty()) {
+            description += "None";
+        } else {
+            for (String side : sides) {
+                description += side + ", ";
             }
 
             description = description.substring(0, description.length() - 2);
